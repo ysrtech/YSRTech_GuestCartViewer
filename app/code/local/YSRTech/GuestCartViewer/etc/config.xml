@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<config>
+    <modules>
+        <YSRTech_GuestCartViewer>
+            <version>0.1.0</version>
+        </YSRTech_GuestCartViewer>
+    </modules>
+    
+    <admin>
+        <routers>
+            <adminhtml>
+                <args>
+                    <modules>
+                        <ysrtech_guestcartviewer before="Mage_Adminhtml">YSRTech_GuestCartViewer_Adminhtml</ysrtech_guestcartviewer>
+                    </modules>
+                </args>
+            </adminhtml>
+        </routers>
+    </admin>
+    
+    <global>
+        <blocks>
+            <ysrtech_guestcartviewer>
+                <class>YSRTech_GuestCartViewer_Block</class>
+            </ysrtech_guestcartviewer>
+            
+            <!-- Rewrite the abandoned cart grid -->
+            <adminhtml>
+                <rewrite>
+                    <report_shopcart_abandoned_grid>YSRTech_GuestCartViewer_Block_Adminhtml_Report_Shopcart_Abandoned_Grid</report_shopcart_abandoned_grid>
+                </rewrite>
+            </adminhtml>
+        </blocks>
+    </global>
+</config>
